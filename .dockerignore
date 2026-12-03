@@ -6,6 +6,8 @@
 .streamlit/secrets.toml
 data/**
 !data/.keep
+!data/holdout/
+!data/holdout/**
 notebook
 tests
 *.zip

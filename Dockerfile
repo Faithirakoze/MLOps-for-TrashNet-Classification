@@ -17,9 +17,12 @@ RUN python -m pip install --upgrade pip \
 COPY src ./src
 COPY web_app ./web_app
 COPY models ./models
+COPY data/holdout ./data/holdout
 COPY run_pipeline.py ./run_pipeline.py
 
 RUN mkdir -p /app/data/retraining_uploads
 
-EXPOSE 8000 8501
+ENV PORT=8501
+EXPOSE 8501
 
+CMD ["sh", "-c", "streamlit run web_app/app.py --server.port=${PORT} --server.address=0.0.0.0"]
